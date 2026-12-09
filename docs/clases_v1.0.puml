@@ -1,0 +1,43 @@
+@startuml clases_v1.0
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class Main {
+  +{static} main(args : String[]) : void
+}
+
+class CatalogoPalabras {
+  -palabras : List<String>
+  +palabraAleatoria() : String
+}
+
+class Palabra {
+  -secreta : String
+  -acertadas : Set<Character>
+  +contiene(letra : char) : boolean
+  +revelar(letra : char) : void
+  +mostrar() : String
+  +estaCompleta() : boolean
+  +getSecreta() : String
+}
+
+class Juego {
+  -{static} MAX_FALLOS : int = 6
+  -palabra : Palabra
+  -fallos : int
+  +jugarLetra(letra : char) : boolean
+  +getFallos() : int
+  +haGanado() : boolean
+  +haPerdido() : boolean
+}
+
+class DibujoAhorcado {
+  +dibujar(fallos : int) : String
+}
+
+Main --> Juego
+Main --> DibujoAhorcado
+Juego --> Palabra
+Juego ..> CatalogoPalabras : usa
+@enduml
