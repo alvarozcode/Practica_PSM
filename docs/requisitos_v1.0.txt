@@ -1,0 +1,24 @@
+REQUISITOS – Ahorcado v1.0 (Incremento 1)
+
+Origen: enunciado de la práctica, apartado 3.1. Aplicación Java por consola,
+sin interfaz gráfica. Una partida de un jugador contra el sistema.
+
+R1 (issue #2) El sistema selecciona al azar una palabra de un conjunto
+   predefinido y la muestra con un guion por cada letra.
+R2 (issue #3) El jugador introduce letras. Si la letra está en la palabra,
+   se muestra en todas las posiciones donde aparece.
+R3 (issue #4) Cada letra que no está en la palabra cuenta como un fallo.
+   El dibujo del ahorcado avanza con cada fallo, hasta un máximo de 6.
+R4 (issue #5) La partida termina con victoria si se adivina la palabra
+   completa, o con derrota al llegar a 6 fallos. Se informa del resultado
+   y, en caso de derrota, se muestra la palabra.
+
+Fuera de alcance en esta versión (van en la v1.1): modo de dos jugadores,
+partidas al mejor de cinco, y que repetir una letra ya introducida no
+consuma un intento.
+
+Criterios de aceptación:
+- La palabra se elige de la lista y se muestra con tantos guiones como letras.
+- Una letra repetida en la palabra aparece en todas sus posiciones.
+- Cada fallo hace avanzar el dibujo; al sexto fallo la partida acaba en derrota.
+- Al adivinar todas las letras la partida acaba en victoria.

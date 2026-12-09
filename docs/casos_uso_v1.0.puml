@@ -1,0 +1,22 @@
+@startuml casos_uso_v1.0
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor Jugador
+
+rectangle "Ahorcado v1.0" {
+  usecase "Iniciar partida" as UC1
+  usecase "Elegir palabra aleatoria\n(conjunto predefinido)" as UC2
+  usecase "Introducir letra" as UC3
+  usecase "Ver estado de la partida\n(guiones, fallos y dibujo)" as UC4
+  usecase "Terminar partida\n(victoria / derrota)" as UC5
+}
+
+Jugador -- UC1
+Jugador -- UC3
+Jugador -- UC4
+Jugador -- UC5
+
+UC1 ..> UC2 : <<include>>
+@enduml
