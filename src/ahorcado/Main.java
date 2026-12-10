@@ -8,28 +8,33 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        CatalogoPalabras catalogo = new CatalogoPalabras();
-        Palabra palabra = new Palabra(catalogo.palabraAleatoria());
+        Juego juego = new Juego(new CatalogoPalabras());
+        DibujoAhorcado dibujo = new DibujoAhorcado();
         Scanner teclado = new Scanner(System.in);
 
         System.out.println("=== AHORCADO v1.0 ===");
-        System.out.println("Palabra (" + palabra.longitud() + " letras): " + palabra.mostrar());
+        mostrarEstado(juego, dibujo);
 
-        // De momento la partida sigue hasta adivinar la palabra;
-        // los fallos y la derrota llegan con las issues #4 y #5.
-        while (!palabra.estaCompleta()) {
+        // La partida acaba al adivinar la palabra o al llegar a 6 fallos.
+        // El mensaje final de victoria o derrota llega con la issue #5.
+        while (juego.enCurso()) {
             char letra = pedirLetra(teclado);
-            if (palabra.contiene(letra)) {
-                palabra.revelar(letra);
+            if (juego.jugarLetra(letra)) {
                 System.out.println("¡Bien! La " + letra + " está en la palabra.");
             } else {
                 System.out.println("La " + letra + " no está en la palabra.");
             }
-            System.out.println("Palabra: " + palabra.mostrar());
+            mostrarEstado(juego, dibujo);
         }
 
-        System.out.println("Has adivinado la palabra: " + palabra.getSecreta());
         teclado.close();
+    }
+
+    /** Muestra el dibujo, los fallos y la palabra con guiones. */
+    private static void mostrarEstado(Juego juego, DibujoAhorcado dibujo) {
+        System.out.println(dibujo.dibujar(juego.getFallos()));
+        System.out.println("Fallos: " + juego.getFallos() + "/" + Juego.MAX_FALLOS);
+        System.out.println("Palabra: " + juego.getPalabra().mostrar());
     }
 
     /**
