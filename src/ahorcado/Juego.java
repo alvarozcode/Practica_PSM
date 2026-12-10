@@ -40,8 +40,18 @@ public class Juego {
         return palabra;
     }
 
-    /** La partida sigue mientras no se adivine la palabra ni se agoten los intentos. */
+    /** Victoria: se han acertado todas las letras de la palabra. */
+    public boolean haGanado() {
+        return palabra.estaCompleta();
+    }
+
+    /** Derrota: se han agotado los intentos sin adivinar la palabra. */
+    public boolean haPerdido() {
+        return !haGanado() && fallos >= MAX_FALLOS;
+    }
+
+    /** La partida sigue mientras no se gane ni se pierda. */
     public boolean enCurso() {
-        return !palabra.estaCompleta() && fallos < MAX_FALLOS;
+        return !haGanado() && !haPerdido();
     }
 }
