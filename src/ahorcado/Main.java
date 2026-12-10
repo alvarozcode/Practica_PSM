@@ -16,7 +16,6 @@ public class Main {
         mostrarEstado(juego, dibujo);
 
         // La partida acaba al adivinar la palabra o al llegar a 6 fallos.
-        // El mensaje final de victoria o derrota llega con la issue #5.
         while (juego.enCurso()) {
             char letra = pedirLetra(teclado);
             if (juego.jugarLetra(letra)) {
@@ -25,6 +24,16 @@ public class Main {
                 System.out.println("La " + letra + " no está en la palabra.");
             }
             mostrarEstado(juego, dibujo);
+        }
+
+        System.out.println();
+        if (juego.haGanado()) {
+            System.out.println("¡VICTORIA! Has adivinado la palabra "
+                    + juego.getPalabra().getSecreta() + " con "
+                    + juego.getFallos() + " fallo(s).");
+        } else {
+            System.out.println("DERROTA. Has agotado los " + Juego.MAX_FALLOS
+                    + " intentos. La palabra era " + juego.getPalabra().getSecreta() + ".");
         }
 
         teclado.close();
