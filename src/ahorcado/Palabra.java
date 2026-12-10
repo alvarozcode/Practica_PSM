@@ -19,6 +19,32 @@ public class Palabra {
         this.acertadas = new HashSet<>();
     }
 
+    /** Indica si la letra aparece en la palabra (sin distinguir mayúsculas). */
+    public boolean contiene(char letra) {
+        return secreta.indexOf(Character.toUpperCase(letra)) >= 0;
+    }
+
+    /**
+     * Marca la letra como acertada, de modo que se muestre en todas
+     * las posiciones donde aparece. Si no está en la palabra, no hace nada.
+     */
+    public void revelar(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        if (contiene(mayuscula)) {
+            acertadas.add(mayuscula);
+        }
+    }
+
+    /** Indica si ya se han acertado todas las letras de la palabra. */
+    public boolean estaCompleta() {
+        for (int i = 0; i < secreta.length(); i++) {
+            if (!acertadas.contains(secreta.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /**
      * Muestra la palabra con un guion por cada letra no acertada,
      * separando las posiciones con un espacio. Ejemplo: "_ _ _ _".
