@@ -1,0 +1,81 @@
+@startuml clases_v1_1
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+hide empty members
+
+class Main {
+  +{static} main(args : String[]) : void
+  -{static} modoContraSistema(teclado : Scanner) : void
+  -{static} modoDosJugadores(teclado : Scanner) : void
+  -{static} jugarPartida(juego : Juego, teclado : Scanner) : boolean
+  -{static} pedirPalabraSecreta(teclado : Scanner, nombre : String) : String
+  -{static} ocultarPantalla() : void
+  -{static} pedirLetra(teclado : Scanner) : char
+}
+
+class CatalogoPalabras {
+  -palabras : List<String>
+  +palabraAleatoria() : String
+}
+
+class Palabra {
+  -secreta : String
+  -acertadas : Set<Character>
+  +contiene(letra : char) : boolean
+  +revelar(letra : char) : void
+  +mostrar() : String
+  +estaCompleta() : boolean
+  +getSecreta() : String
+}
+
+class Juego {
+  -{static} MAX_FALLOS : int = 6
+  -palabra : Palabra
+  -fallos : int
+  -usadas : Set<Character>
+  +jugarLetra(letra : char) : ResultadoJugada
+  +getFallos() : int
+  +haGanado() : boolean
+  +haPerdido() : boolean
+  +enCurso() : boolean
+}
+
+enum ResultadoJugada {
+  ACIERTO
+  FALLO
+  REPETIDA
+}
+
+class DibujoAhorcado {
+  +dibujar(fallos : int) : String
+}
+
+class Jugador {
+  -nombre : String
+  -puntos : int
+  +sumarPunto() : void
+  +getNombre() : String
+  +getPuntos() : int
+}
+
+class Competicion {
+  -{static} PUNTOS_PARA_GANAR : int = 3
+  -jugadores : Jugador[2]
+  -proponente : int
+  -partidasJugadas : int
+  +getProponente() : Jugador
+  +getAdivinador() : Jugador
+  +registrarPartida(adivinada : boolean) : void
+  +haTerminado() : boolean
+  +getGanador() : Jugador
+  +getPartidasJugadas() : int
+}
+
+Main --> Juego
+Main --> DibujoAhorcado
+Main --> Competicion
+Competicion "1" *-- "2" Jugador
+Juego --> Palabra
+Juego ..> CatalogoPalabras : usa
+Juego ..> ResultadoJugada : devuelve
+@enduml

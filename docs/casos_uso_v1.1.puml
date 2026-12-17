@@ -1,0 +1,49 @@
+@startuml casos_uso_v1_1
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #555555
+skinparam actor {
+  BorderColor #1F4E79
+  BackgroundColor #DEEAF6
+}
+skinparam usecase {
+  BorderColor #1F4E79
+  BackgroundColor #F4F8FC
+}
+skinparam rectangle {
+  BorderColor #1F4E79
+  FontStyle bold
+}
+
+actor "Jugador" as J
+actor "Jugador que\npropone" as JP
+actor "Jugador que\nadivina" as JA
+
+J <|-right- JA
+J <|-right- JP
+
+rectangle "Ahorcado v1.1" {
+  usecase "Elegir modo de juego" as UC0
+  usecase "Jugar contra\nel sistema" as UC1
+  usecase "Jugar competición\nal mejor de cinco" as UC6
+  usecase "Elegir palabra\naleatoria" as UC2
+  usecase "Ver marcador\ny ganador" as UC9
+  usecase "Proponer palabra\noculta" as UC7
+  usecase "Introducir letra" as UC3
+  usecase "Ver estado de la partida\n(guiones, fallos y dibujo)" as UC4
+  usecase "Avisar de letra repetida\n(no cuenta como fallo)" as UC8
+}
+
+J --> UC0
+J --> UC1
+J --> UC6
+UC1 ..> UC2 : <<include>>
+UC6 ..> UC7 : <<include>>
+UC6 ..> UC9 : <<include>>
+JA --> UC3
+JA --> UC4
+JP --> UC7
+UC8 .> UC3 : <<extend>>
+@enduml

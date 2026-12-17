@@ -1,0 +1,36 @@
+REQUISITOS – Ahorcado v1.1 (Incremento 2)
+
+Origen: enunciado de la práctica, apartado 3.2, e issues #6 a #9 del
+milestone E3. Parte del código de la v1.0, que debe seguir funcionando.
+Aplicación Java por consola.
+
+R5 (issue #6) Modo de competición entre dos jugadores en el mismo ordenador.
+   En cada partida un jugador propone (escribe) la palabra secreta y el otro
+   la adivina. La palabra no se muestra al adversario. Los papeles se
+   alternan en cada partida.
+R6 (issue #7) Cada partida sigue las reglas de la v1.0: letras acertadas en
+   todas sus posiciones y un máximo de 6 fallos. Se acumulan los resultados
+   al mejor de cinco partidas hasta determinar el ganador:
+   - si el que adivina completa la palabra, el punto es para él;
+   - si llega a 6 fallos, el punto es para el que propuso la palabra;
+   - gana la competición el primero que llega a 3 puntos (como mucho se
+     juegan 5 partidas).
+R7 (issue #8) Repetir una letra ya introducida en la misma partida no
+   consume un intento: se avisa y no cuenta como fallo.
+R8 (issue #9) Las funcionalidades de la v1.0 siguen funcionando (regresión):
+   al arrancar se elige el modo, y el modo contra el sistema se comporta
+   como en la v1.0 (salvo la mejora de R7).
+
+Fuera de alcance: más de dos jugadores, guardar resultados entre
+ejecuciones y ampliar el catálogo de palabras.
+
+Criterios de aceptación:
+- Al arrancar se puede elegir el modo contra el sistema o el de dos jugadores.
+- En el modo de dos jugadores, tras escribir la palabra secreta, esta
+  desaparece de la pantalla antes de que juegue el adversario.
+- La palabra propuesta solo admite letras (al menos 2, sin espacios).
+- Los papeles de proponer y adivinar se alternan en cada partida.
+- Tras cada partida se muestra el marcador; la competición termina en
+  cuanto un jugador llega a 3 puntos y se anuncia el ganador.
+- Una letra repetida muestra un aviso y no suma fallo ni avanza el dibujo.
+- El modo contra el sistema sigue cumpliendo los criterios de la v1.0.
