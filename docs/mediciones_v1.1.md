@@ -17,7 +17,7 @@ Fecha: 19 de diciembre de 2026. Los tiempos, el tamaño y los defectos salen del
 Desviación: (97 − 111) / 111 = **−12,6 %**.
 
 ### Corrección del registro de tiempos
-Durante la issue #7 el reloj se quedó en pausa y Process Dashboard no guardó nada. Al revisar los datos al final del día se añadieron a mano 5 minutos: 1 en Code, 1 en Compile y 3 en Test.
+Durante la issue #7 el reloj se quedó en pausa y Process Dashboard no guardó nada. Al revisar los datos ese mismo día, antes de publicar la versión, se añadieron a mano 5 minutos: 1 en Code, 1 en Compile y 3 en Test.
 
 El total sale de las horas de los dos commits de la issue: `7163e08` (inicio, 10:24) y `56984df` (código ya probado, 10:29). El reparto entre fases es aproximado. En la bitácora, las tres entradas tienen un comentario que lo explica y figuran con la hora en que se anotaron (12:39), no con la del trabajo.
 
