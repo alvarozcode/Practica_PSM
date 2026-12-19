@@ -8,20 +8,18 @@ Fecha: 19 de diciembre de 2026. Los tiempos, el tamaño y los defectos salen del
 |---|---|---|
 | Planning | 16 | 16 |
 | Design | 21 | 26 |
-| Code | 31 | 20 |
-| Compile | 10 | 5 |
-| Test | 21 | 21 |
+| Code | 31 | 19 |
+| Compile | 10 | 4 |
+| Test | 21 | 18 |
 | Postmortem | 12 | 9 |
-| **Total** | **111** | **97** |
+| **Total** | **111** | **92** |
 
-Desviación: (97 − 111) / 111 = **−12,6 %**.
+Desviación: (92 − 111) / 111 = **−17,1 %**.
 
-### Corrección del registro de tiempos
-Durante la issue #7 el reloj se quedó en pausa y Process Dashboard no guardó nada. Al revisar los datos ese mismo día, antes de publicar la versión, se añadieron a mano 5 minutos: 1 en Code, 1 en Compile y 3 en Test.
+### Dato que falta: el tiempo de la issue #7
+Durante la issue #7 el reloj se quedó en pausa y Process Dashboard no guardó nada, así que su tiempo **no está disponible** y los 92 minutos se quedan algo cortos. Por las horas de sus commits (`7163e08`, inicio, 10:24; `56984df`, código ya probado, 10:29) faltan unos 5 minutos.
 
-El total sale de las horas de los dos commits de la issue: `7163e08` (inicio, 10:24) y `56984df` (código ya probado, 10:29). El reparto entre fases es aproximado. En la bitácora, las tres entradas tienen un comentario que lo explica y figuran con la hora en que se anotaron (12:39), no con la del trabajo.
-
-Sin esta corrección el total sería de 92 minutos, una desviación del −17,1 %.
+Llegué a añadirlos a mano el mismo día, pero los quité y recuperé el registro original, porque en el plan de medición (apartados 2.1 y 4) me comprometí a no reconstruir datos después. Con ellos serían unos 97 minutos, una desviación del −12,6 %.
 
 ## Tamaño
 Contado con Process Dashboard, comparando la carpeta `src` de la v1.0 con la de la v1.1, sin líneas en blanco ni comentarios (`evidencias/loc_v1.1_2026-12-19.png`).
@@ -35,7 +33,7 @@ Contado con Process Dashboard, comparando la carpeta `src` de la v1.0 con la de 
 | **Añadidas y modificadas** | **128** (plan: 115, +11,3 %) |
 | **Total v1.1** | **248** |
 
-Ritmo: 128 LOC en 97 minutos = **79,2 LOC por hora** (61,9 en la v1.0).
+Ritmo: 128 LOC en 92 minutos = **83,5 LOC por hora** (61,9 en la v1.0). Sale algo alto, porque falta el tiempo de la #7.
 
 ## Defectos
 
@@ -47,4 +45,4 @@ Ritmo: 128 LOC en 97 minutos = **79,2 LOC por hora** (61,9 en la v1.0).
 No apareció ningún defecto en Compile ni en Test.
 
 ## Hipótesis
-La hipótesis decía que, estimando con los datos reales de la v1.0, la desviación del tiempo sería menor del 25 %. Con un −12,6 %, **se cumple** (en la v1.0 fue del −60,6 %). También se cumpliría con los 92 minutos sin corregir. El análisis completo irá en el informe final.
+La hipótesis decía que, estimando con los datos reales de la v1.0, la desviación del tiempo sería menor del 25 %. Con un −17,1 %, **se cumple** (en la v1.0 fue del −60,6 %). También se cumpliría sumando los 5 minutos que faltan. El análisis completo irá en el informe final.
