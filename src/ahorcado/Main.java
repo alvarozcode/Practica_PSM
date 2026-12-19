@@ -7,12 +7,65 @@ import java.util.Scanner;
  */
 public class Main {
 
+    private static final int LINEAS_OCULTAR = 50;
+
     public static void main(String[] args) {
-        Juego juego = new Juego(new CatalogoPalabras());
-        DibujoAhorcado dibujo = new DibujoAhorcado();
         Scanner teclado = new Scanner(System.in);
 
-        System.out.println("=== AHORCADO v1.0 ===");
+        System.out.println("=== AHORCADO v1.1 ===");
+        if (pedirModo(teclado) == 1) {
+            modoContraSistema(teclado);
+        } else {
+            modoDosJugadores(teclado);
+        }
+
+        teclado.close();
+    }
+
+    /** Muestra el menú y devuelve 1 (contra el sistema) o 2 (dos jugadores). */
+    private static int pedirModo(Scanner teclado) {
+        System.out.println("1) Jugar contra el sistema");
+        System.out.println("2) Dos jugadores");
+        while (true) {
+            System.out.print("Elige modo (1 o 2): ");
+            String entrada = teclado.nextLine().trim();
+            if (entrada.equals("1") || entrada.equals("2")) {
+                return Integer.parseInt(entrada);
+            }
+            System.out.println("Opción no válida: escribe 1 o 2.");
+        }
+    }
+
+    /** Modo de la v1.0: el sistema elige la palabra al azar. */
+    private static void modoContraSistema(Scanner teclado) {
+        jugarPartida(new Juego(new CatalogoPalabras()), teclado);
+    }
+
+    /** Dos jugadores en el mismo ordenador que se turnan para proponer. */
+    private static void modoDosJugadores(Scanner teclado) {
+        Jugador primero = new Jugador(pedirNombre(teclado, "Nombre del jugador 1: "));
+        Jugador segundo = new Jugador(pedirNombre(teclado, "Nombre del jugador 2: "));
+        Competicion competicion = new Competicion(primero, segundo);
+
+        // Una partida con cada jugador proponiendo.
+        for (int partida = 1; partida <= 2; partida++) {
+            String propone = competicion.getProponente().getNombre();
+            String adivina = competicion.getAdivinador().getNombre();
+            System.out.println();
+            System.out.println("--- Partida " + partida + ": propone " + propone
+                    + ", adivina " + adivina + " ---");
+
+            String secreta = pedirPalabraSecreta(teclado, propone);
+            ocultarPantalla();
+            System.out.println("Turno de " + adivina + ".");
+            jugarPartida(new Juego(new Palabra(secreta)), teclado);
+            competicion.alternarPapeles();
+        }
+    }
+
+    /** Juega una partida completa. Devuelve true si se adivina la palabra. */
+    private static boolean jugarPartida(Juego juego, Scanner teclado) {
+        DibujoAhorcado dibujo = new DibujoAhorcado();
         mostrarEstado(juego, dibujo);
 
         // La partida acaba al adivinar la palabra o al llegar a 6 fallos.
@@ -35,8 +88,7 @@ public class Main {
             System.out.println("DERROTA. Has agotado los " + Juego.MAX_FALLOS
                     + " intentos. La palabra era " + juego.getPalabra().getSecreta() + ".");
         }
-
-        teclado.close();
+        return juego.haGanado();
     }
 
     /** Muestra el dibujo, los fallos y la palabra con guiones. */
@@ -44,6 +96,37 @@ public class Main {
         System.out.println(dibujo.dibujar(juego.getFallos()));
         System.out.println("Fallos: " + juego.getFallos() + "/" + Juego.MAX_FALLOS);
         System.out.println("Palabra: " + juego.getPalabra().mostrar());
+    }
+
+    /** Pide un nombre hasta que no esté vacío. */
+    private static String pedirNombre(Scanner teclado, String mensaje) {
+        while (true) {
+            System.out.print(mensaje);
+            String nombre = teclado.nextLine().trim();
+            if (!nombre.isEmpty()) {
+                return nombre;
+            }
+            System.out.println("El nombre no puede estar vacío.");
+        }
+    }
+
+    /** Pide la palabra secreta: solo letras, al menos 2 y sin espacios. */
+    private static String pedirPalabraSecreta(Scanner teclado, String nombre) {
+        while (true) {
+            System.out.print(nombre + ", escribe la palabra secreta (que no mire tu rival): ");
+            String palabra = teclado.nextLine().trim();
+            if (palabra.length() >= 2 && palabra.chars().allMatch(Character::isLetter)) {
+                return palabra;
+            }
+            System.out.println("Palabra no válida: usa solo letras, al menos 2 y sin espacios.");
+        }
+    }
+
+    /** Desplaza la consola para que la palabra secreta deje de verse. */
+    private static void ocultarPantalla() {
+        for (int i = 0; i < LINEAS_OCULTAR; i++) {
+            System.out.println();
+        }
     }
 
     /**
