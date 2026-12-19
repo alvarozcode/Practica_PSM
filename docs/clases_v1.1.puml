@@ -5,9 +5,12 @@ hide empty members
 
 class Main {
   +{static} main(args : String[]) : void
+  -{static} pedirModo(teclado : Scanner) : int
   -{static} modoContraSistema(teclado : Scanner) : void
   -{static} modoDosJugadores(teclado : Scanner) : void
   -{static} jugarPartida(juego : Juego, teclado : Scanner) : boolean
+  -{static} mostrarEstado(juego : Juego, dibujo : DibujoAhorcado) : void
+  -{static} pedirNombre(teclado : Scanner, mensaje : String) : String
   -{static} pedirPalabraSecreta(teclado : Scanner, nombre : String) : String
   -{static} ocultarPantalla() : void
   -{static} pedirLetra(teclado : Scanner) : char
@@ -21,6 +24,7 @@ class CatalogoPalabras {
 class Palabra {
   -secreta : String
   -acertadas : Set<Character>
+  +{static} esLetraValida(letra : char) : boolean
   +contiene(letra : char) : boolean
   +revelar(letra : char) : void
   +mostrar() : String
@@ -29,7 +33,7 @@ class Palabra {
 }
 
 class Juego {
-  -{static} MAX_FALLOS : int = 6
+  +{static} MAX_FALLOS : int = 6
   -palabra : Palabra
   -fallos : int
   -usadas : Set<Character>
@@ -59,7 +63,7 @@ class Jugador {
 }
 
 class Competicion {
-  -{static} PUNTOS_PARA_GANAR : int = 3
+  +{static} PUNTOS_PARA_GANAR : int = 3
   -jugadores : Jugador[2]
   -proponente : int
   -partidasJugadas : int
@@ -69,6 +73,7 @@ class Competicion {
   +haTerminado() : boolean
   +getGanador() : Jugador
   +getPartidasJugadas() : int
+  +marcador() : String
 }
 
 Main --> Juego

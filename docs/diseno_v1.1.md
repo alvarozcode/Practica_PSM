@@ -25,8 +25,9 @@ Clases nuevas:
 Clases modificadas:
 - **Juego:** guarda las letras usadas; `jugarLetra()` devuelve `ResultadoJugada` y una letra repetida ya no suma fallo.
 - **Main:** menú para elegir modo; la partida de la v1.0 pasa a un método `jugarPartida()` que usan los dos modos; lectura de la palabra secreta y ocultación de la pantalla.
+- **Palabra:** `esLetraValida()`, que solo admite letras de la A a la Z y la Ñ.
 
-Sin cambios: **CatalogoPalabras**, **Palabra** y **DibujoAhorcado**.
+Sin cambios: **CatalogoPalabras** y **DibujoAhorcado**.
 
 ## 5. Flujo
 **Al arrancar:** se elige 1 (contra el sistema) o 2 (dos jugadores).
@@ -54,3 +55,9 @@ Sin cambios: **CatalogoPalabras**, **Palabra** y **DibujoAhorcado**.
 - #8 → Juego (letras usadas) y ResultadoJugada; aviso de letra repetida en Main.
 - #9 → Lista de pruebas de regresión de la v1.0 (`pruebas_regresion_v1.1.md`) y su ejecución.
 - #10 → Mediciones: LOC con el comparador, JSON, release v1.1 y zip.
+
+## 8. Ajustes hechos al programar
+El diagrama de clases y el apartado 4 recogen el código final. Respecto al diseño inicial:
+- `Main` tiene además `pedirModo()` y `pedirNombre()`, y el diagrama incluye `mostrarEstado()`, que ya existía en la v1.0.
+- `Competicion` tiene `marcador()`, que devuelve el marcador en texto.
+- `Palabra` no iba a cambiar y ahora tiene `esLetraValida()`, por la regla de las tildes.
