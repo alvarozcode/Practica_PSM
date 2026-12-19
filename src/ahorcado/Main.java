@@ -79,7 +79,10 @@ public class Main {
         // La partida acaba al adivinar la palabra o al llegar a 6 fallos.
         while (juego.enCurso()) {
             char letra = pedirLetra(teclado);
-            if (juego.jugarLetra(letra)) {
+            ResultadoJugada resultado = juego.jugarLetra(letra);
+            if (resultado == ResultadoJugada.REPETIDA) {
+                System.out.println("Ya has dicho la " + letra + ". No cuenta como fallo.");
+            } else if (resultado == ResultadoJugada.ACIERTO) {
                 System.out.println("¡Bien! La " + letra + " está en la palabra.");
             } else {
                 System.out.println("La " + letra + " no está en la palabra.");
@@ -118,15 +121,15 @@ public class Main {
         }
     }
 
-    /** Pide la palabra secreta: solo letras, al menos 2 y sin espacios. */
+    /** Pide la palabra secreta: solo letras sin tilde, al menos 2 y sin espacios. */
     private static String pedirPalabraSecreta(Scanner teclado, String nombre) {
         while (true) {
             System.out.print(nombre + ", escribe la palabra secreta (que no mire tu rival): ");
             String palabra = teclado.nextLine().trim();
-            if (palabra.length() >= 2 && palabra.chars().allMatch(Character::isLetter)) {
+            if (palabra.length() >= 2 && palabra.chars().allMatch(c -> Palabra.esLetraValida((char) c))) {
                 return palabra;
             }
-            System.out.println("Palabra no válida: usa solo letras, al menos 2 y sin espacios.");
+            System.out.println("Palabra no válida: usa solo letras sin tilde, al menos 2 y sin espacios.");
         }
     }
 
@@ -145,10 +148,10 @@ public class Main {
         while (true) {
             System.out.print("Introduce una letra: ");
             String entrada = teclado.nextLine().trim();
-            if (entrada.length() == 1 && Character.isLetter(entrada.charAt(0))) {
+            if (entrada.length() == 1 && Palabra.esLetraValida(entrada.charAt(0))) {
                 return Character.toUpperCase(entrada.charAt(0));
             }
-            System.out.println("Entrada no válida: escribe una sola letra.");
+            System.out.println("Entrada no válida: escribe una sola letra, sin tilde.");
         }
     }
 }

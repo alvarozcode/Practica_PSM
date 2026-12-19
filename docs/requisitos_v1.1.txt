@@ -28,7 +28,8 @@ Criterios de aceptación:
 - Al arrancar se puede elegir el modo contra el sistema o el de dos jugadores.
 - En el modo de dos jugadores, tras escribir la palabra secreta, esta
   desaparece de la pantalla antes de que juegue el adversario.
-- La palabra propuesta solo admite letras (al menos 2, sin espacios).
+- La palabra propuesta solo admite letras de la A a la Z y la Ñ, sin tildes
+  (al menos 2, sin espacios). Lo mismo vale para las letras que se juegan.
 - Los papeles de proponer y adivinar se alternan en cada partida.
 - Tras cada partida se muestra el marcador; la competición termina en
   cuanto un jugador llega a 3 puntos y se anuncia el ganador.
