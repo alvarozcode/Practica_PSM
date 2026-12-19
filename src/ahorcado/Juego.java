@@ -1,13 +1,18 @@
 package ahorcado;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
- * Reglas de una partida: palabra secreta, fallos y máximo de intentos.
+ * Reglas de una partida: palabra secreta, letras usadas, fallos
+ * y máximo de intentos.
  */
 public class Juego {
 
     public static final int MAX_FALLOS = 6;
 
     private final Palabra palabra;
+    private final Set<Character> usadas;
     private int fallos;
 
     public Juego(CatalogoPalabras catalogo) {
@@ -16,20 +21,24 @@ public class Juego {
 
     public Juego(Palabra palabra) {
         this.palabra = palabra;
+        this.usadas = new HashSet<>();
         this.fallos = 0;
     }
 
     /**
-     * Juega una letra. Si está en la palabra se revela y devuelve true;
-     * si no, suma un fallo y devuelve false.
+     * Juega una letra. Si ya se había dicho en esta partida no cambia nada;
+     * si está en la palabra se revela, y si no, suma un fallo.
      */
-    public boolean jugarLetra(char letra) {
+    public ResultadoJugada jugarLetra(char letra) {
+        if (!usadas.add(Character.toUpperCase(letra))) {
+            return ResultadoJugada.REPETIDA;
+        }
         if (palabra.contiene(letra)) {
             palabra.revelar(letra);
-            return true;
+            return ResultadoJugada.ACIERTO;
         }
         fallos++;
-        return false;
+        return ResultadoJugada.FALLO;
     }
 
     public int getFallos() {

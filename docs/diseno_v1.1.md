@@ -43,6 +43,7 @@ Sin cambios: **CatalogoPalabras**, **Palabra** y **DibujoAhorcado**.
 
 ## 6. Decisiones
 - **Ocultar la palabra:** en una consola, y sobre todo en la de Eclipse, no se puede ocultar lo que se escribe. Tras leerla se imprimen 50 líneas en blanco para que suba fuera de la vista. Es la solución habitual en juegos de consola.
+- **Sin tildes:** solo se admiten letras de la A a la Z y la Ñ, en la palabra propuesta y al jugar. Antes no estaba aclarado y con `CAMIÓN` la `O` contaba como fallo. Registrado como defecto en Process Dashboard (introducido en Design, eliminado en Code).
 - **Palabra propuesta:** solo letras, mínimo 2, sin espacios, en mayúsculas. Si no cumple, se avisa y se vuelve a pedir.
 - **Letra repetida (#8):** cuenta como repetida cualquier letra ya dicha en esa partida, acertada o fallada. Se avisa y no cambia ni los fallos ni el dibujo.
 - **Primero en llegar a 3:** como cada partida da un punto a alguien, la competición termina como mucho en 5 partidas y siempre hay ganador.

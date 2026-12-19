@@ -19,6 +19,12 @@ public class Palabra {
         this.acertadas = new HashSet<>();
     }
 
+    /** Letras admitidas en el juego: de la A a la Z y la Ñ, sin tildes. */
+    public static boolean esLetraValida(char letra) {
+        char mayuscula = Character.toUpperCase(letra);
+        return (mayuscula >= 'A' && mayuscula <= 'Z') || mayuscula == 'Ñ';
+    }
+
     /** Indica si la letra aparece en la palabra (sin distinguir mayúsculas). */
     public boolean contiene(char letra) {
         return secreta.indexOf(Character.toUpperCase(letra)) >= 0;
