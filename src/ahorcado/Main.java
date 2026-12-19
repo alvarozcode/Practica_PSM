@@ -25,7 +25,7 @@ public class Main {
     /** Muestra el menú y devuelve 1 (contra el sistema) o 2 (dos jugadores). */
     private static int pedirModo(Scanner teclado) {
         System.out.println("1) Jugar contra el sistema");
-        System.out.println("2) Dos jugadores");
+        System.out.println("2) Dos jugadores (al mejor de cinco)");
         while (true) {
             System.out.print("Elige modo (1 o 2): ");
             String entrada = teclado.nextLine().trim();
@@ -47,8 +47,9 @@ public class Main {
         Jugador segundo = new Jugador(pedirNombre(teclado, "Nombre del jugador 2: "));
         Competicion competicion = new Competicion(primero, segundo);
 
-        // Una partida con cada jugador proponiendo.
-        for (int partida = 1; partida <= 2; partida++) {
+        // Se juegan partidas hasta que un jugador llega a 3 puntos.
+        while (!competicion.haTerminado()) {
+            int partida = competicion.getPartidasJugadas() + 1;
             String propone = competicion.getProponente().getNombre();
             String adivina = competicion.getAdivinador().getNombre();
             System.out.println();
@@ -58,9 +59,16 @@ public class Main {
             String secreta = pedirPalabraSecreta(teclado, propone);
             ocultarPantalla();
             System.out.println("Turno de " + adivina + ".");
-            jugarPartida(new Juego(new Palabra(secreta)), teclado);
-            competicion.alternarPapeles();
+            boolean adivinada = jugarPartida(new Juego(new Palabra(secreta)), teclado);
+
+            competicion.registrarPartida(adivinada);
+            System.out.println("Punto para " + (adivinada ? adivina : propone) + ".");
+            System.out.println("Marcador: " + competicion.marcador());
         }
+
+        System.out.println();
+        System.out.println("¡" + competicion.getGanador().getNombre()
+                + " gana la competición! Resultado final: " + competicion.marcador());
     }
 
     /** Juega una partida completa. Devuelve true si se adivina la palabra. */
