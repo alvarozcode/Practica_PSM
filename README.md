@@ -32,5 +32,5 @@ En Eclipse: importar la carpeta como proyecto Java y ejecutar `Main.java` con *R
 
 ## Estructura
 - `src/ahorcado/`: código fuente (`Main`, `Juego`, `ResultadoJugada`, `Palabra`, `CatalogoPalabras`, `DibujoAhorcado`, `Competicion`, `Jugador`).
-- `docs/`: requisitos y diseño de cada versión (casos de uso y diagrama de clases), estimación y pruebas de regresión de la v1.1.
+- `docs/`: requisitos y diseño de cada versión (casos de uso y diagrama de clases), estimación, pruebas de regresión y mediciones de la v1.1.
 - `Plan_Medicion_PSM_E1_ÁlvaroZ.pdf`: plan de medición.
